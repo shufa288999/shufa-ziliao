@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>书法学习资料合集 · 按书家导航</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#9d2933; --accent2:#7d1f28; --bg:#f6f1e7; --bg2:#efe7d6;
+  --panel:#fffdf8; --text:#26221d; --muted:#7a7266; --line:#e2d8c3; --seal:#9d2933;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--text);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.75;-webkit-font-smoothing:antialiased;background-color:var(--bg);
+  background-image:
+    radial-gradient(circle at 12% 8%,rgba(157,41,51,.045) 0,transparent 32%),
+    radial-gradient(circle at 88% 22%,rgba(120,90,40,.05) 0,transparent 30%),
+    radial-gradient(circle at 50% 90%,rgba(157,41,51,.03) 0,transparent 40%);
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px 70px}
+
+/* Hero */
+.hero{position:relative;max-width:960px;margin:0 auto;padding:70px 28px 44px}
+.hero::before{content:"书";position:absolute;right:5%;top:38px;font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(180px,32vw,330px);line-height:1;color:rgba(157,41,51,.055);pointer-events:none;user-select:none}
+.hero h1{position:relative;z-index:1;font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(30px,6.2vw,56px);line-height:1.18;letter-spacing:-.02em;margin:0 0 16px;padding-left:22px;border-left:6px solid var(--seal)}
+.hero-summary{position:relative;z-index:1;max-width:660px;font-family:"Noto Serif SC",serif;font-size:clamp(15px,2.4vw,18px);color:var(--muted);padding-left:24px}
+.hero-meta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;padding-left:24px}
+.hero-meta span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:var(--accent2);background:rgba(157,41,51,.07);border:1px solid rgba(157,41,51,.18);border-radius:999px;padding:6px 14px}
+.hero-meta i{font-style:normal;font-weight:700}
+
+/* 导航目录 */
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin:6px 0 34px;box-shadow:0 6px 24px rgba(70,50,20,.05)}
+.toc h2{font-family:"Noto Serif SC",serif;font-size:17px;margin:0 0 14px;color:var(--accent2);font-weight:700}
+.toc-grid{display:flex;flex-wrap:wrap;gap:9px}
+.toc a{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:500;color:var(--text);background:linear-gradient(180deg,#fffdf9,#fbf7ee);border:1px solid var(--line);border-radius:8px;padding:7px 13px;transition:all .18s}
+.toc a:hover{border-color:var(--seal);color:var(--accent2);transform:translateY(-1px)}
+.toc a b{color:var(--seal);font-family:"Noto Serif SC",serif;font-weight:700}
+.toc a span{font-size:11px;color:var(--muted)}
+
+/* 书家区块 */
+.master{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px 30px 24px;margin:24px 0;box-shadow:0 8px 30px rgba(70,50,20,.045);scroll-margin-top:16px}
+.master-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.master-seal{flex:0 0 auto;width:48px;height:48px;border:2px solid var(--seal);border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:"Noto Serif SC",serif;font-weight:900;font-size:25px;color:var(--seal);transform:rotate(-5deg)}
+.master-title{font-family:"Noto Serif SC",serif;font-weight:700;font-size:clamp(20px,3.4vw,27px);line-height:1.3;color:var(--text);margin:0}
+.master-count{font-size:12px;color:var(--muted);font-weight:500;margin-top:2px}
+.master-desc{font-family:"Noto Serif SC",serif;color:var(--muted);font-size:14px;margin:14px 0 20px;padding-left:2px}
+
+/* 资料卡片网格 */
+.file-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.file-card{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;padding:11px 14px;background:linear-gradient(180deg,#fffdf9,#fbf7ee);border:1px solid var(--line);border-radius:10px;transition:transform .18s,border-color .18s,box-shadow .18s,background .18s}
+.file-card:hover{border-color:var(--seal);transform:translateY(-2px);box-shadow:0 6px 16px rgba(157,41,51,.12);background:#fff}
+.file-name{flex:1;font-size:13.5px;font-weight:500;color:var(--text);line-height:1.45;word-break:break-word}
+.file-size{flex:0 0 auto;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.file-card .go{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:rgba(157,41,51,.08);color:var(--seal);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;transition:all .18s}
+.file-card:hover .go{background:var(--seal);color:#fff}
+
+/* 提示卡 */
+.note{background:linear-gradient(135deg,#fffdf8,#f6efe0);border:1px solid var(--line);border-left:4px solid var(--seal);border-radius:12px;padding:18px 22px;margin:26px 0;font-size:13.5px;color:var(--text)}
+.note b{color:var(--accent2)}
+.note .big{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:700;margin-bottom:6px}
+
+/* 页脚 */
+.site-foot{text-align:center;padding:34px 20px 10px;color:var(--muted);font-size:12.5px}
+.site-foot .seal{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;margin-bottom:12px;border:2px solid var(--seal);border-radius:8px;color:var(--seal);font-family:"Noto Serif SC",serif;font-weight:900;font-size:22px;transform:rotate(-6deg)}
+
+@media(max-width:640px){
+  .hero{padding:52px 20px 36px}
+  .hero::before{top:28px;right:-4%}
+  .hero h1{padding-left:15px;border-left-width:5px}
+  .hero-summary,.hero-meta{padding-left:17px}
+  .wrap{padding:0 13px 52px}
+  .toc,.master{padding:20px 17px;border-radius:14px;margin:16px 0}
+  .file-grid{grid-template-columns:1fr;gap:9px}
+  .file-card{min-height:48px}
+}
+@media(min-width:641px) and (max-width:1024px){.file-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+img{max-width:100%;height:auto}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>书法学习资料合集</h1>
+  <p class="hero-summary">按书家整理的 68 份字帖与笔法资料，点开分类、一键下载，助你临池不辍。</p>
+  <div class="hero-meta">
+    <span><i>68</i> 份资料</span>
+    <span><i>2.48</i> GB</span>
+    <span><i>11</i> 位/类书家</span>
+    <span>历代名家 · 高清字帖</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc">
+  <h2>📑 快速导航</h2>
+  <div class="toc-grid">
+<a href="#master-0"><b>赵</b> 赵孟頫 <span>17</span></a>
+<a href="#master-1"><b>品</b> 名家单帖·精选 <span>10</span></a>
+<a href="#master-2"><b>董</b> 董其昌 <span>9</span></a>
+<a href="#master-3"><b>帖</b> 经典法帖·其他 <span>7</span></a>
+<a href="#master-4"><b>颜</b> 颜真卿 <span>6</span></a>
+<a href="#master-5"><b>米</b> 米芾 <span>5</span></a>
+<a href="#master-6"><b>文</b> 文征明 <span>4</span></a>
+<a href="#master-7"><b>王</b> 王羲之 <span>4</span></a>
+<a href="#master-8"><b>欧</b> 欧阳询 <span>2</span></a>
+<a href="#master-9"><b>褚</b> 褚遂良 <span>2</span></a>
+<a href="#master-10"><b>钟</b> 钟绍京·灵飞经 <span>2</span></a>
+  </div>
+</nav>
+
+<div class="note">
+  <div class="big">📖 使用说明</div>
+  每个压缩包是一位书家或一本字帖的专题资料，点击卡片右侧的下载箭头即可保存。含 5 个超过 100MB 的大文件（最大约 506MB），建议电脑端下载；所有资源仅供书法学习交流使用，版权归原作者所有。
+</div>
+
+
+<section class="master" id="master-0">
+  <div class="master-head">
+    <div class="master-seal">赵</div>
+    <div>
+      <h2 class="master-title">赵孟頫</h2>
+      <div class="master-count">共 17 份资料</div>
+    </div>
+  </div>
+  <p class="master-desc">元代书画大家，楷书圆润遒丽，行书温婉闲雅。此收录《三门记》《赤壁赋》《心经》等17份法帖与单字细节。</p>
+  <div class="file-grid">
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%B5%B5%E5%AD%9F%E9%A0%AB%20%E5%BD%92%E5%8E%BB%E6%9D%A5%E8%BE%9E.zip" download>
+      <span class="file-name">赵孟頫 归去来辞.zip</span>
+      <span class="file-size">18 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%B5%B5%E5%AD%9F%E9%A0%AB%E3%80%8A%E4%B8%89%E9%97%A8%E8%AE%B0%E3%80%8B%E5%8D%95%E5%AD%97.zip" download>
+      <span class="file-name">赵孟頫《三门记》单字.zip</span>
+      <span class="file-size">75 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%B5%B5%E5%AD%9F%E9%A0%AB%E3%80%8A%E6%B4%9B%E7%A5%9E%E8%B5%8B%E3%80%8B.zip" download>
+      <span class="file-name">赵孟頫《洛神赋》.zip</span>
+      <span class="file-size">29 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%B5%B5%E5%AD%9F%E9%A0%AB%E4%B9%A6%E3%80%8A%E4%B8%8E%E5%B1%B1%E5%B7%A8%E6%BA%90%E7%BB%9D%E4%BA%A4%E4%B9%A6%E3%80%8B.zip" download>
+      <span class="file-name">赵孟頫书《与山巨源绝交书》.zip</span>
+      <span class="file-size">41 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%B5%B5%E5%AD%9F%E9%A0%AB%E4%B9%A6%E3%80%8A%E5%A6%99%E4%B8%A5%E5%AF%BA%E8%AE%B0%E3%80%8B.zip" download>
+      <span class="file-name">赵孟頫书《妙严寺记》.zip</span>
+      <span class="file-size">23 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%B5%B5%E5%AD%9F%E9%A0%AB%E4%B9%A6%E3%80%8A%E5%BF%83%E7%BB%8F%E3%80%8B%E5%8D%95%E5%AD%97.zip" download>
+      <span class="file-name">赵孟頫书《心经》单字.zip</span>
+      <span class="file-size">40 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%B5%B5%E5%AD%9F%E9%A0%AB%E4%B9%A6%E3%80%8A%E6%B1%B2%E9%BB%AF%E4%BC%A0%E3%80%8B.zip" download>
+      <span class="file-name">赵孟頫书《汲黯传》.zip</span>
+      <span class="file-size">4 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%B5%B5%E5%AD%9F%E9%A0%AB%E4%B9%A6%E3%80%8A%E9%BB%84%E5%BA%AD%E7%BB%8F%E3%80%8B%E7%9A%84%E7%BB%86%E8%8A%82.zip" download>
+      <span class="file-name">赵孟頫书《黄庭经》的细节.zip</span>
+      <span class="file-size">235 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%B5%B5%E5%AD%9F%E9%A0%AB%E4%B9%A6%E6%B3%95%E3%80%8A%E8%B5%A4%E5%A3%81%E8%B5%8B%E3%80%8B.zip" download>
+      <span class="file-name">赵孟頫书法《赤壁赋》.zip</span>
+      <span class="file-size">10 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%B5%B5%E5%AD%9F%E9%A0%AB%E7%9A%84%E3%80%8A%E5%90%B4%E5%85%B4%E8%B5%8B%E3%80%8B.zip" download>
+      <span class="file-name">赵孟頫的《吴兴赋》.zip</span>
+      <span class="file-size">7 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%B5%B5%E5%AD%9F%E9%A0%AB%E7%9A%84%E3%80%8A%E5%BD%92%E5%8E%BB%E6%9D%A5%E5%85%AE%E8%BE%9E%E3%80%8B.zip" download>
+      <span class="file-name">赵孟頫的《归去来兮辞》.zip</span>
+      <span class="file-size">8 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%B5%B5%E5%AD%9F%E9%A0%AB%E7%9A%84%E4%B9%A6%E6%B3%95.zip" download>
+      <span class="file-name">赵孟頫的书法.zip</span>
+      <span class="file-size">21 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%B5%B5%E5%AD%9F%E9%A0%AB%E7%9A%84%E4%B9%A6%E6%B3%95%E3%80%8A%E4%B8%89%E9%97%A8%E8%AE%B0%E3%80%8B%E5%85%A8%E7%AF%87.zip" download>
+      <span class="file-name">赵孟頫的书法《三门记》全篇.zip</span>
+      <span class="file-size">34 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%B5%B5%E5%AD%9F%E9%A0%AB%E7%9A%84%E4%B9%A6%E6%B3%95%E3%80%8A%E5%89%8D%E5%90%8E%E8%B5%A4%E5%A3%81%E8%B5%8B%E3%80%8B.zip" download>
+      <span class="file-name">赵孟頫的书法《前后赤壁赋》.zip</span>
+      <span class="file-size">6 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%B5%B5%E5%AD%9F%E9%A0%AB%E7%9A%84%E4%B9%A6%E6%B3%95%E3%80%8A%E7%8E%84%E5%A6%99%E8%A7%82%E9%87%8D%E4%BF%AE%E4%B8%89%E6%B8%85%E6%AE%BF%E8%AE%B0%E3%80%8B.zip" download>
+      <span class="file-name">赵孟頫的书法《玄妙观重修三清殿记》.zip</span>
+      <span class="file-size">21 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%B5%B5%E5%AD%9F%E9%A0%AB%E7%9A%84%E4%B9%A6%E6%B3%95%E3%80%8A%E8%80%95%E5%9B%BE%E8%AF%97%E3%80%8B%E5%86%8C.zip" download>
+      <span class="file-name">赵孟頫的书法《耕图诗》册.zip</span>
+      <span class="file-size">23 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%B5%B5%E5%AD%9F%E9%A0%AB%E7%9A%84%E5%8D%95%E5%AD%97%E7%BB%86%E8%8A%82%E5%9B%BE.zip" download>
+      <span class="file-name">赵孟頫的单字细节图.zip</span>
+      <span class="file-size">4 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+  </div>
+</section>
+
+<section class="master" id="master-1">
+  <div class="master-head">
+    <div class="master-seal">品</div>
+    <div>
+      <h2 class="master-title">名家单帖·精选</h2>
+      <div class="master-count">共 10 份资料</div>
+    </div>
+  </div>
+  <p class="master-desc">智永、苏轼、黄庭坚、赵构、祝允明、何绍基等名家各一份精选。</p>
+  <div class="file-grid">
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E6%99%BA%E6%B0%B8%E7%9A%84%E6%A5%B7%E4%B9%A6%E5%92%8C%E8%A1%8C%E4%B9%A6%E7%9A%84%E5%AF%B9%E7%85%A7.zip" download>
+      <span class="file-name">智永的楷书和行书的对照.zip</span>
+      <span class="file-size">66 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E6%9D%8E%E5%8C%97%E6%B5%B7%E7%9A%84%E4%B9%A6%E6%B3%95.zip" download>
+      <span class="file-name">李北海的书法.zip</span>
+      <span class="file-size">15 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E9%9F%AD%E8%8A%B1%E5%B8%96%E7%9A%84%E5%8D%95%E5%AD%97.zip" download>
+      <span class="file-name">韭花帖的单字.zip</span>
+      <span class="file-size">8 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E6%9F%A5%E6%98%87%E8%87%A8%20%E8%81%96%E6%95%99%E5%BA%8F.zip" download>
+      <span class="file-name">查昇臨 聖教序.zip</span>
+      <span class="file-size">40 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E7%8E%8B%E5%AE%A0%E4%B9%A6%E3%80%8A%E7%AB%B9%E6%9E%97%E4%B8%83%E8%B4%A4%E3%80%8B.zip" download>
+      <span class="file-name">王宠书《竹林七贤》.zip</span>
+      <span class="file-size">7 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E7%8E%8B%E6%BE%8D%E7%9A%84%E4%B9%A6%E6%B3%95%E3%80%8A%E5%B2%B3%E9%98%B3%E6%A5%BC%E8%AE%B0%E3%80%8B.zip" download>
+      <span class="file-name">王澍的书法《岳阳楼记》.zip</span>
+      <span class="file-size">4 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E7%A5%9D%E5%85%81%E6%98%8E%E7%9A%84%E8%A1%8C%E6%A5%B7%E3%80%8A%E6%B4%9B%E7%A5%9E%E8%B5%8B%E3%80%8B.zip" download>
+      <span class="file-name">祝允明的行楷《洛神赋》.zip</span>
+      <span class="file-size">16 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%8B%8F%E8%BD%BC%E7%9A%84%E3%80%8A%E5%AF%92%E9%A3%9F%E5%B8%96%E3%80%8B%E5%8D%95%E5%AD%97.zip" download>
+      <span class="file-name">苏轼的《寒食帖》单字.zip</span>
+      <span class="file-size">33 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%B5%B5%E6%9E%84%E4%B9%A6%E3%80%8A%E6%B4%9B%E7%A5%9E%E8%B5%8B%E3%80%8B.zip" download>
+      <span class="file-name">赵构书《洛神赋》.zip</span>
+      <span class="file-size">34 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E9%BB%84%E5%BA%AD%E5%9D%9A%E7%9A%84%E4%B9%A6%E6%B3%95.zip" download>
+      <span class="file-name">黄庭坚的书法.zip</span>
+      <span class="file-size">19 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+  </div>
+</section>
+
+<section class="master" id="master-2">
+  <div class="master-head">
+    <div class="master-seal">董</div>
+    <div>
+      <h2 class="master-title">董其昌</h2>
+      <div class="master-count">共 9 份资料</div>
+    </div>
+  </div>
+  <p class="master-desc">明代书坛领袖，淡墨疏朗、秀逸空灵。收录《孝经》《琵琶行》《枯树赋》等9份。</p>
+  <div class="file-grid">
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%91%A3%E5%85%B6%E6%98%8C%E4%B8%B4%E3%80%8A%E6%96%B9%E5%9C%86%E5%BA%B5%E8%AE%B0%E3%80%8B.zip" download>
+      <span class="file-name">董其昌临《方圆庵记》.zip</span>
+      <span class="file-size">21 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%91%A3%E5%85%B6%E6%98%8C%E4%B9%A6%E3%80%8A%E5%AD%9D%E7%BB%8F%E3%80%8B.zip" download>
+      <span class="file-name">董其昌书《孝经》.zip</span>
+      <span class="file-size">17 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%91%A3%E5%85%B6%E6%98%8C%E4%B9%A6%E3%80%8A%E7%90%B5%E7%90%B6%E8%A1%8C%E3%80%8B.zip" download>
+      <span class="file-name">董其昌书《琵琶行》.zip</span>
+      <span class="file-size">6 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%91%A3%E5%85%B6%E6%98%8C%E4%B9%A6%E3%80%8A%E7%AD%94%E5%AE%A2%E9%9A%BE%E3%80%8B.zip" download>
+      <span class="file-name">董其昌书《答客难》.zip</span>
+      <span class="file-size">21 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%91%A3%E5%85%B6%E6%98%8C%E4%B9%A6%E3%80%8A%E8%8F%A9%E8%90%A8%E8%97%8F%E7%BB%8F%E5%90%8E%E8%AE%B0%E3%80%8B.zip" download>
+      <span class="file-name">董其昌书《菩萨藏经后记》.zip</span>
+      <span class="file-size">11 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%91%A3%E5%85%B6%E6%98%8C%E4%B9%A6%E3%80%8A%E9%99%8B%E5%AE%A4%E9%93%AD%E3%80%8B.zip" download>
+      <span class="file-name">董其昌书《陋室铭》.zip</span>
+      <span class="file-size">18 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%91%A3%E5%85%B6%E6%98%8C%E7%9A%84%E3%80%8A%E6%9E%AF%E6%A0%91%E8%B5%8B%E3%80%8B.zip" download>
+      <span class="file-name">董其昌的《枯树赋》.zip</span>
+      <span class="file-size">5 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%91%A3%E5%85%B6%E6%98%8C%E7%9A%84%E4%B9%A6%E9%A3%8E.zip" download>
+      <span class="file-name">董其昌的书风.zip</span>
+      <span class="file-size">30 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%91%A3%E5%85%B6%E6%98%8C%E7%9A%84%E8%A1%8C%E4%B9%A6%E3%80%8A%E6%A0%96%E7%9C%9F%E5%BF%97%E3%80%8B.zip" download>
+      <span class="file-name">董其昌的行书《栖真志》.zip</span>
+      <span class="file-size">8 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+  </div>
+</section>
+
+<section class="master" id="master-3">
+  <div class="master-head">
+    <div class="master-seal">帖</div>
+    <div>
+      <h2 class="master-title">经典法帖·其他</h2>
+      <div class="master-count">共 7 份资料</div>
+    </div>
+  </div>
+  <p class="master-desc">《道德经》《阴符经》《千字文》《圣教序》等经典法帖合集。</p>
+  <div class="file-grid">
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E4%BD%9B%E8%AF%B4%E6%97%A0%E9%87%8F%E5%AF%BF%E7%BB%8F.zip" download>
+      <span class="file-name">佛说无量寿经.zip</span>
+      <span class="file-size">14 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E5%A2%A8%E8%BF%B9%E7%89%88%E6%9C%AC%E7%9A%84%E9%98%B4%E7%AC%A6%E7%BB%8F.zip" download>
+      <span class="file-name">墨迹版本的阴符经.zip</span>
+      <span class="file-size">15 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E5%A2%A8%E8%BF%B9%E7%89%88%E7%9A%84%E5%8D%83%E5%AD%97%E6%96%87%E4%B9%A6%E6%B3%95.zip" download>
+      <span class="file-name">墨迹版的千字文书法.zip</span>
+      <span class="file-size">150 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E5%A2%A8%E8%BF%B9%E7%89%88%E7%9A%84%E5%9C%A3%E6%95%99%E5%BA%8F.zip" download>
+      <span class="file-name">墨迹版的圣教序.zip</span>
+      <span class="file-size">17 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E5%B0%8F%E6%A5%B7%E3%80%8A%E9%81%93%E5%BE%B7%E7%BB%8F%E3%80%8B.zip" download>
+      <span class="file-name">小楷《道德经》.zip</span>
+      <span class="file-size">14 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E6%8B%93%E6%9C%AC%E4%BA%8C.zip" download>
+      <span class="file-name">拓本二.zip</span>
+      <span class="file-size">9 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%80%81%E4%BA%BA%E6%98%9F%E8%B5%8B.zip" download>
+      <span class="file-name">老人星赋.zip</span>
+      <span class="file-size">35 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+  </div>
+</section>
+
+<section class="master" id="master-4">
+  <div class="master-head">
+    <div class="master-seal">颜</div>
+    <div>
+      <h2 class="master-title">颜真卿</h2>
+      <div class="master-count">共 6 份资料</div>
+    </div>
+  </div>
+  <p class="master-desc">唐代楷书巨匠，雄浑厚重的颜体。含《多宝塔碑》《郭虚己墓志铭》等6份。</p>
+  <div class="file-grid">
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E4%BD%95%E7%BB%8D%E5%9F%BA%E4%B8%B4%E9%A2%9C%E7%9C%9F%E5%8D%BF%E7%9A%84%E3%80%8A%E4%BA%89%E5%BA%A7%E4%BD%8D%E5%B8%96%E3%80%8B.zip" download>
+      <span class="file-name">何绍基临颜真卿的《争座位帖》.zip</span>
+      <span class="file-size">25 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E5%94%90%20%E9%A2%9C%E7%9C%9F%E5%8D%BF%20%E6%A5%B7%E4%B9%A6%20%E5%A4%9A%E5%AE%9D%E5%A1%94%E7%A2%91%20%E4%BA%8C%E7%8E%84%E7%A4%BE%E7%89%88%20.zip" download>
+      <span class="file-name">唐 颜真卿 楷书 多宝塔碑 二玄社版 .zip</span>
+      <span class="file-size">506 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E5%94%90%20%E9%A2%9C%E7%9C%9F%E5%8D%BF%20%E6%A5%B7%E4%B9%A6%20%E9%83%AD%E8%99%9A%E5%B7%B1%E5%A2%93%E5%BF%97%E9%93%AD.zip" download>
+      <span class="file-name">唐 颜真卿 楷书 郭虚己墓志铭.zip</span>
+      <span class="file-size">36 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E9%A2%9C%E7%9C%9F%E5%8D%BF%E4%B9%A6%E3%80%8A%E5%A4%AA%E5%8D%8E%E5%B1%B1%E7%A2%91%E9%93%AD%E3%80%8B%E6%A5%B7%E4%B9%A6.zip" download>
+      <span class="file-name">颜真卿书《太华山碑铭》楷书.zip</span>
+      <span class="file-size">9 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E9%A2%9C%E7%9C%9F%E5%8D%BF%E7%9A%84%E4%B9%A6%E6%B3%95%E3%80%8A%E5%A4%9A%E5%AE%9D%E5%A1%94%E7%A2%91%E3%80%8B.zip" download>
+      <span class="file-name">颜真卿的书法《多宝塔碑》.zip</span>
+      <span class="file-size">15 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E9%A2%9C%E7%9C%9F%E5%8D%BF%E7%9A%84%E6%A5%B7%E4%B9%A6%E5%A2%A8%E8%BF%B9.zip" download>
+      <span class="file-name">颜真卿的楷书墨迹.zip</span>
+      <span class="file-size">12 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+  </div>
+</section>
+
+<section class="master" id="master-5">
+  <div class="master-head">
+    <div class="master-seal">米</div>
+    <div>
+      <h2 class="master-title">米芾</h2>
+      <div class="master-count">共 5 份资料</div>
+    </div>
+  </div>
+  <p class="master-desc">北宋尚意书家，笔势沉着痛快。含《蜀素帖》《苕溪诗帖》《研山铭》等5份。</p>
+  <div class="file-grid">
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E7%B1%B3%E8%8A%BE%E4%B9%A6%E3%80%8A%E7%A0%94%E5%B1%B1%E9%93%AD%E3%80%8B.zip" download>
+      <span class="file-name">米芾书《研山铭》.zip</span>
+      <span class="file-size">7 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E7%B1%B3%E8%8A%BE%E4%B9%A6%E3%80%8A%E8%9C%80%E7%B4%A0%E5%B8%96%E3%80%8B%E7%9A%84%E5%8D%95%E5%AD%97%E7%BB%86%E8%8A%82.zip" download>
+      <span class="file-name">米芾书《蜀素帖》的单字细节.zip</span>
+      <span class="file-size">165 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E7%B1%B3%E8%8A%BE%E4%B9%A6%E6%B3%95%E3%80%8A%E8%9C%80%E7%B4%A0%E5%B8%96%E3%80%8B.zip" download>
+      <span class="file-name">米芾书法《蜀素帖》.zip</span>
+      <span class="file-size">76 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E7%B1%B3%E8%8A%BE%E7%9A%84%E4%B9%A6%E6%B3%95.zip" download>
+      <span class="file-name">米芾的书法.zip</span>
+      <span class="file-size">18 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E7%B1%B3%E8%8A%BE%E7%9A%84%E4%B9%A6%E6%B3%95%E3%80%8A%E8%8B%95%E6%BA%AA%E8%AF%97%E5%B8%96%E3%80%8B.zip" download>
+      <span class="file-name">米芾的书法《苕溪诗帖》.zip</span>
+      <span class="file-size">101 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+  </div>
+</section>
+
+<section class="master" id="master-6">
+  <div class="master-head">
+    <div class="master-seal">文</div>
+    <div>
+      <h2 class="master-title">文征明</h2>
+      <div class="master-count">共 4 份资料</div>
+    </div>
+  </div>
+  <p class="master-desc">明代吴门书派代表，小楷精绝。含《兰亭序》《封建论》《赤壁赋》等4份。</p>
+  <div class="file-grid">
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E6%96%87%E5%BD%AD%E4%B9%A6%E3%80%8A%E8%B5%A4%E5%A3%81%E8%B5%8B%E3%80%8B.zip" download>
+      <span class="file-name">文彭书《赤壁赋》.zip</span>
+      <span class="file-size">5 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E6%96%87%E5%BE%81%E6%98%8E%E4%B9%A6%E3%80%8A%E5%85%B0%E4%BA%AD%E5%BA%8F%E3%80%8B.zip" download>
+      <span class="file-name">文征明书《兰亭序》.zip</span>
+      <span class="file-size">6 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E6%96%87%E5%BE%81%E6%98%8E%E4%B9%A6%E3%80%8A%E5%B0%81%E5%BB%BA%E8%AE%BA%E3%80%8B.zip" download>
+      <span class="file-name">文征明书《封建论》.zip</span>
+      <span class="file-size">28 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E6%96%87%E5%BE%81%E6%98%8E%E7%9A%84%E5%B0%8F%E6%A5%B7.zip" download>
+      <span class="file-name">文征明的小楷.zip</span>
+      <span class="file-size">6 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+  </div>
+</section>
+
+<section class="master" id="master-7">
+  <div class="master-head">
+    <div class="master-seal">王</div>
+    <div>
+      <h2 class="master-title">王羲之</h2>
+      <div class="master-count">共 4 份资料</div>
+    </div>
+  </div>
+  <p class="master-desc">书圣，行书《兰亭序》天下第一行书。含兰亭序临本与单字细节4份。</p>
+  <div class="file-grid">
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E5%85%B0%E4%BA%AD%E5%BA%8F%E4%B8%B4%E6%9C%AC.zip" download>
+      <span class="file-name">兰亭序临本.zip</span>
+      <span class="file-size">6 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E5%85%B0%E4%BA%AD%E5%BA%8F%E7%9A%84%E5%8D%95%E5%AD%97%E7%BB%86%E8%8A%82.zip" download>
+      <span class="file-name">兰亭序的单字细节.zip</span>
+      <span class="file-size">69 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E5%85%B0%E4%BA%AD%E5%BA%8F%E7%9A%84%E5%8D%95%E5%AD%97%E7%BB%86%E8%8A%82_%E5%B7%B2%E5%8A%A0%E6%B0%B4%E5%8D%B0.zip" download>
+      <span class="file-name">兰亭序的单字细节_已加水印.zip</span>
+      <span class="file-size">36 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E7%8E%8B%E7%BE%B2%E4%B9%8B%E7%9A%84%E4%B9%A6%E6%B3%95%E3%80%8A%E5%85%B0%E4%BA%AD%E5%BA%8F%E3%80%8B.zip" download>
+      <span class="file-name">王羲之的书法《兰亭序》.zip</span>
+      <span class="file-size">47 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+  </div>
+</section>
+
+<section class="master" id="master-8">
+  <div class="master-head">
+    <div class="master-seal">欧</div>
+    <div>
+      <h2 class="master-title">欧阳询</h2>
+      <div class="master-count">共 2 份资料</div>
+    </div>
+  </div>
+  <p class="master-desc">唐楷四家之一，法度森严。含《九成宫醴泉铭》相关2份。</p>
+  <div class="file-grid">
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E5%A7%9A%E5%AD%9F%E8%B5%B7%E4%B8%B4%E3%80%8A%E4%B9%9D%E6%88%90%E5%AE%AB%E3%80%8B%E5%8D%95%E5%AD%97%E6%94%BE%E5%A4%A7%E7%89%88.zip" download>
+      <span class="file-name">姚孟起临《九成宫》单字放大版.zip</span>
+      <span class="file-size">17 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E6%AC%A7%E9%98%B3%E8%AF%A2%E7%9A%84%E3%80%8A%E4%B9%9D%E6%88%90%E5%AE%AB%E9%86%B4%E6%B3%89%E9%93%AD%E3%80%8B%E4%B9%A6%E6%B3%95.zip" download>
+      <span class="file-name">欧阳询的《九成宫醴泉铭》书法.zip</span>
+      <span class="file-size">10 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+  </div>
+</section>
+
+<section class="master" id="master-9">
+  <div class="master-head">
+    <div class="master-seal">褚</div>
+    <div>
+      <h2 class="master-title">褚遂良</h2>
+      <div class="master-count">共 2 份资料</div>
+    </div>
+  </div>
+  <p class="master-desc">唐楷名家，笔画瘦劲飘逸。含《阴符经》《倪宽赞》2份。</p>
+  <div class="file-grid">
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%A4%9A%E9%81%82%E8%89%AF%E5%86%99%E5%A4%A7%E5%AD%97%E9%98%B4%E7%AC%A6%E7%BB%8F.zip" download>
+      <span class="file-name">褚遂良写大字阴符经.zip</span>
+      <span class="file-size">8 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E8%A4%9A%E9%81%82%E8%89%AF%E7%9A%84%E4%B9%A6%E6%B3%95%E3%80%8A%E5%80%AA%E5%AE%BD%E8%B5%9E%E3%80%8B.zip" download>
+      <span class="file-name">褚遂良的书法《倪宽赞》.zip</span>
+      <span class="file-size">14 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+  </div>
+</section>
+
+<section class="master" id="master-10">
+  <div class="master-head">
+    <div class="master-seal">钟</div>
+    <div>
+      <h2 class="master-title">钟绍京·灵飞经</h2>
+      <div class="master-count">共 2 份资料</div>
+    </div>
+  </div>
+  <p class="master-desc">唐代小楷经典《灵飞经》高清图与集字2份。</p>
+  <div class="file-grid">
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E3%80%8A%E7%81%B5%E9%A3%9E%E7%BB%8F%E3%80%8B%E4%B9%A6%E6%B3%95%E7%9A%84%E9%AB%98%E6%B8%85%E5%9B%BE.zip" download>
+      <span class="file-name">《灵飞经》书法的高清图.zip</span>
+      <span class="file-size">72 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+    <a class="file-card" href="https://github.com/shufa288999/shufa-ziliao/raw/main/%E7%81%B5%E9%A3%9E%E7%BB%8F%E7%9A%84%E9%9B%86%E5%AD%97.zip" download>
+      <span class="file-name">灵飞经的集字.zip</span>
+      <span class="file-size">8 MB</span>
+      <span class="go">↓</span>
+    </a>
+
+  </div>
+</section>
+
+<footer class="site-foot">
+  <div class="seal">印</div>
+  <div>书法学习资料合集 · 按书家导航</div>
+  <div>资源版权归原作者所有，仅供书法学习交流使用</div>
+</footer>
+
+</div>
+</body>
+</html>
