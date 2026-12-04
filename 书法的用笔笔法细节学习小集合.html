@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-sp-mode="scroll">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>书法的用笔笔法细节学习小集合</title>
+<style>
+:root {
+  --accent: #9d2933;        /* 朱砂红 */
+  --accent2: #7d1f28;       /* 深朱砂 */
+  --bg: #f6f1e7;            /* 宣纸暖白 */
+  --bg2: #efe7d6;
+  --panel: #fffdf8;         /* 卡片宣纸 */
+  --text: #26221d;          /* 墨色 */
+  --muted: #7a7266;
+  --line: #e2d8c3;
+  --seal: #9d2933;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--text);
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.75; -webkit-font-smoothing: antialiased;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(157,41,51,.045) 0, transparent 32%),
+    radial-gradient(circle at 88% 22%, rgba(120,90,40,.05) 0, transparent 30%),
+    radial-gradient(circle at 50% 90%, rgba(157,41,51,.03) 0, transparent 40%);
+}
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 80px; }
+
+/* Hero —— 非居中，左对齐 + 印章式竖线，DESIGN_VARIANCE>4 */
+.hero {
+  position: relative; max-width: 880px; margin: 0 auto;
+  padding: 78px 28px 56px;
+}
+.hero::before {
+  content: "书"; position: absolute; right: 6%; top: 42px;
+  font-family: "Noto Serif SC", serif; font-weight: 900;
+  font-size: clamp(180px, 34vw, 340px); line-height: 1;
+  color: rgba(157,41,51,.055); pointer-events: none; user-select: none;
+}
+.hero h1 {
+  position: relative; z-index: 1;
+  font-family: "Noto Serif SC", serif; font-weight: 900;
+  font-size: clamp(30px, 6.2vw, 58px); line-height: 1.18;
+  letter-spacing: -0.02em; margin: 0 0 18px; color: var(--text);
+  padding-left: 22px; border-left: 6px solid var(--seal);
+}
+.hero-summary {
+  position: relative; z-index: 1;
+  max-width: 640px; font-family: "Noto Serif SC", serif;
+  font-size: clamp(15px, 2.4vw, 19px); font-weight: 500;
+  color: var(--muted); padding-left: 24px;
+}
+.hero-meta {
+  position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px;
+  margin-top: 26px; padding-left: 24px;
+}
+.hero-meta span {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12.5px; font-weight: 500; color: var(--accent2);
+  background: rgba(157,41,51,.07); border: 1px solid rgba(157,41,51,.18);
+  border-radius: 999px; padding: 6px 14px;
+}
+.hero-meta i { font-style: normal; font-weight: 700; }
+
+/* 引语卡片 */
+.intro-card {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 14px; padding: 24px 28px; margin: 8px 0 40px;
+  box-shadow: 0 6px 24px rgba(70,50,20,.05);
+  position: relative;
+}
+.intro-card::before {
+  content: "“"; position: absolute; left: 10px; top: -6px;
+  font-family: "Noto Serif SC", serif; font-size: clamp(40px, 8vw, 54px); color: rgba(157,41,51,.18);
+}
+.intro-card blockquote {
+  margin: 0; padding: 0;
+}
+.intro-card blockquote p {
+  margin: 10px 0; font-family: "Noto Serif SC", serif;
+  font-size: clamp(15px, 2.2vw, 17px); color: var(--text); line-height: 1.85;
+}
+.intro-card blockquote + blockquote p {
+  font-size: 13px; color: var(--muted); font-family: "Noto Sans SC", sans-serif;
+}
+.intro-card strong { color: var(--accent2); font-weight: 700; }
+
+/* 章节卡片 */
+.block-card {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 16px; padding: 30px 30px 26px; margin: 26px 0;
+  box-shadow: 0 8px 30px rgba(70,50,20,.045);
+}
+.block-card h2 {
+  font-family: "Noto Serif SC", serif; font-weight: 700;
+  font-size: clamp(21px, 3.4vw, 28px); line-height: 1.3;
+  letter-spacing: -0.01em; color: var(--text);
+  margin: 0 0 6px; padding: 0 0 14px 0; border: none;
+  display: flex; align-items: center; gap: 12px;
+  border-bottom: 2px solid var(--line);
+}
+.block-card h2::before {
+  content: ""; flex: 0 0 auto; width: 8px; height: 26px;
+  border-radius: 4px; background: var(--seal);
+}
+.block-card > p {
+  font-family: "Noto Serif SC", serif; color: var(--muted);
+  font-size: 14.5px; margin: 14px 0 20px;
+}
+
+/* 教程链接 —— 双列自适应网格，移动端单列 */
+.block-card ul {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px;
+}
+.block-card li { margin: 0; }
+.block-card li a {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: 46px; padding: 11px 14px;
+  background: linear-gradient(180deg, #fffdf9, #fbf7ee);
+  border: 1px solid var(--line); border-radius: 10px;
+  font-size: 14px; font-weight: 500; color: var(--text);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.block-card li a::after {
+  content: "→"; flex: 0 0 auto; color: var(--seal);
+  font-size: 16px; font-weight: 700; opacity: .65;
+  transition: transform .18s ease, opacity .18s ease;
+}
+.block-card li a:hover, .block-card li a:active {
+  border-color: var(--seal); transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(157,41,51,.12);
+  background: #fff;
+}
+.block-card li a:hover::after, .block-card li a:active::after { transform: translateX(3px); opacity: 1; }
+
+/* 通用正文段落 / 关于 */
+.block-card p { color: var(--text); }
+.block-card h3 { font-family: "Noto Serif SC", serif; color: var(--accent2); }
+
+/* 图片 */
+.block-card img {
+  display: block; max-width: 100%; height: auto;
+  margin: 16px auto; border: 1px solid var(--line);
+  border-radius: 12px; box-shadow: 0 6px 20px rgba(70,50,20,.07);
+}
+
+code { background: rgba(120,90,40,.09); padding: 2px 6px; border-radius: 6px; font-family: SFMono-Regular, Consolas, monospace; font-size: .92em; }
+pre { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 16px; overflow: auto; }
+pre code { background: none; padding: 0; }
+.mermaid { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin: 16px 0; text-align: center; overflow-x: auto; }
+.mermaid svg { max-width: 100%; height: auto; }
+.mermaid-loading { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
+.mermaid-loading::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--accent); animation: mspin .8s linear infinite; }
+@keyframes mspin { to { transform: rotate(360deg); } }
+.reveal { animation: rise .5s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* 页脚印章 */
+.site-foot {
+  text-align: center; padding: 30px 20px 10px; color: var(--muted); font-size: 12.5px;
+}
+.site-foot .seal {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 46px; height: 46px; margin-bottom: 12px;
+  border: 2px solid var(--seal); border-radius: 8px;
+  color: var(--seal); font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 22px;
+  transform: rotate(-6deg);
+}
+
+@media (max-width: 640px) {
+  .hero { padding: 56px 20px 40px; }
+  .hero::before { top: 30px; right: -4%; }
+  .hero h1 { padding-left: 16px; border-left-width: 5px; }
+  .hero-summary, .hero-meta { padding-left: 18px; }
+  .wrap { padding: 0 14px 56px; }
+  .intro-card, .block-card { padding: 22px 18px; border-radius: 14px; margin: 18px 0; }
+  .block-card ul { grid-template-columns: 1fr; gap: 10px; }
+  .block-card li a { min-height: 48px; font-size: 14.5px; }
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+  .block-card ul { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+img { max-width: 100%; height: auto; }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="hero">
+  <h1>书法的用笔笔法细节学习小集合</h1>
+  <p class="hero-summary">从起笔到收笔，一份写给书法爱好者的笔法精进地图。</p>
+  <div class="hero-meta">
+    <span><i>79</i> 篇教程</span>
+    <span><i>6</i> 大专栏</span>
+    <span>来源 · 学书法练字入门</span>
+  </div>
+</header>
+<main class="wrap">
+<section class="reveal intro-card">
+<blockquote><p>一份为书法爱好者整理的笔法学习资源导航。79 篇教程，按主题分为 6 大专栏，点开标题即可阅读原文。</p></blockquote>
+<blockquote><p>来源公众号：<strong>学书法练字入门</strong> · 整理发布：2026-02-28</p></blockquote>
+</section>
+<section class="reveal block-card">
+<h2>一、用笔笔法 · 从入门到精进</h2>
+<p>起笔、行笔、收笔的细节拆解，打牢笔法基本功。</p>
+<ul><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247502303&amp;idx=1&amp;sn=2de00ccd98a125e3ced6cfd942753ff1&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">书法的用笔笔法细节学习</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247501377&amp;idx=1&amp;sn=d1e7c40dea4518fa649be4d1cdc94bad&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">书法用笔的笔法细节</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247496669&amp;idx=1&amp;sn=89b3ce6883e4c7a2f941fdc8178c6b71&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">笔法细节学习</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247500272&amp;idx=1&amp;sn=d96d1e045ece36b3193756b9d46113ef&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">书法的笔法细节学习</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247499955&amp;idx=1&amp;sn=a3728cda9893b8ee00dc77e3d54765e6&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">书法的笔法细节学习</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247501729&amp;idx=1&amp;sn=4f785f500cadfbbfcb6f25379510b210&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">碑刻作品的笔法细节</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247492444&amp;idx=1&amp;sn=e294c070b2ec558717af1537dc195c7c&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">笔法细节欣赏学习</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247492440&amp;idx=1&amp;sn=d2b6e67d3dba5af6c04c43bd8d13d04f&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">书法的用笔细节学习</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247492445&amp;idx=1&amp;sn=f92cb4e52a7032c76ad8bd39ba6a41f3&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">书法的笔法细节学习</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247492448&amp;idx=1&amp;sn=3e93f58caa5bac21269bbfaaca0e3967&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">笔法细节学习</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247492532&amp;idx=1&amp;sn=a6cece2fee33469ca46a6001e540db85&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">笔法细节学习</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247492543&amp;idx=1&amp;sn=c0f852b803535f973201779ab732bf35&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">笔法细节学习</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247495235&amp;idx=1&amp;sn=ea950a8131861dfc8da3feb9d4d502a1&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">笔法细节学习</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247489984&amp;idx=1&amp;sn=c97c8ac261c71f31bdda36a10f1acbb0&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">毛笔的基础笔法训练</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247501729&amp;idx=1&amp;sn=4f785f500cadfbbfcb6f25379510b210&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">碑刻作品的笔法细节</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247501263&amp;idx=1&amp;sn=1a99265a6f07cb2779536c3349c92e3b&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">看→临→读→仿影/对临→拆字→自我修正</a></li></ul>
+</section>
+<section class="reveal block-card">
+<h2>二、历代名家 · 笔法精析</h2>
+<p>张即之、董其昌、赵孟頫、米芾等名家法帖的逐字用笔解析。</p>
+<ul><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247501348&amp;idx=1&amp;sn=aabfaa400c270f3fdf58353169a4a3ad&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">张即之的小楷用笔细节</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247495047&amp;idx=1&amp;sn=e8356e5a74a534064c75703d48ceb616&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">张即之的小楷用笔细节学习</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247493785&amp;idx=1&amp;sn=477bcd23d5f84dcd30690e952f82b622&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">董其昌书法的用笔细节学习</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247492446&amp;idx=1&amp;sn=637be7f6b64a798f9ddc4d569c8fca5d&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">赵孟頫笔法的细节学习</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247492552&amp;idx=1&amp;sn=7551fed151aacffa27766cdfaae3221e&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">《阴符经》的笔法细节</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247484621&amp;idx=1&amp;sn=93a93dcd7dc95b0d3b4c6da5d0418446&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">《灵飞经》的用笔细节</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247492443&amp;idx=1&amp;sn=be375998010cccd40c3359386cebff53&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">赵孟頫单字的笔法细节</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247494024&amp;idx=1&amp;sn=86e60ee288783bd66615de6e0a7548ee&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">董其昌的单字笔法细节</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247492545&amp;idx=1&amp;sn=f11ef261c9919b0a59c9f73dad5b2444&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">米芾《苕溪诗帖》的笔法细节</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247487193&amp;idx=1&amp;sn=dded678e64992056a2243fe07a0f2b37&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">《灵飞经》的笔法解析（小楷）</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247485099&amp;idx=1&amp;sn=7cce375ddc56947477f5465e3367a47d&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">行书《圣教序》的笔法解析</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247486777&amp;idx=1&amp;sn=4b6730c42b30ad579387e4c6652ee7dd&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">褚遂良的楷书笔法</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247500474&amp;idx=1&amp;sn=9cd500a3b8705391064b7d846998dc37&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">启功先生关于书法学习年龄的论述</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247492531&amp;idx=1&amp;sn=2f14bfb55933c95e389c5d87814f0949&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">启功老师临唐人笔法</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247485969&amp;idx=1&amp;sn=7b3cbfb3e34575255bbcae38b8e4f1f1&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">启功老师临怀素的《自叙帖》</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247489740&amp;idx=1&amp;sn=b264e9896b38751e994d9e6111d4553c&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">启功老师的楷书《临玄秘塔》</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247486892&amp;idx=1&amp;sn=2ac1d9989c8e0acf6322319a42c300eb&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">启功老师临苏轼的手札墨迹</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247486553&amp;idx=1&amp;sn=46e53eb55f2ea700737fc6fd46ded618&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">启功老师的小楷千字文</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247488752&amp;idx=1&amp;sn=013d777f95c916881563cbcfaa492703&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">启功《灵飞经》墨迹</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247491725&amp;idx=1&amp;sn=7e7a47bb9a6f0605ca67b06458986a14&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">啓功的行書 節臨《大觀帖》</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247485206&amp;idx=1&amp;sn=c6ee44e9f40b0d8ae897a45bfc1d2d24&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">启功老师书风的《千字文》</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247489980&amp;idx=1&amp;sn=0414d6cd893828c187cd9f5949a2288b&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">启功先生临柳公权《玄秘塔碑》</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247491958&amp;idx=1&amp;sn=c2b82b1b332dc9cb37123264f106a57f&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">启功临米芾《苕溪诗帖》</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247489156&amp;idx=1&amp;sn=f27f740d0adfc447f1d26dd98fb9db1b&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">启功书苏轼《前赤壁赋》</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247487293&amp;idx=1&amp;sn=9bf941c2e41275efa04961e9cfbe150f&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">沈荃临米芾的《苕溪诗帖》</a></li></ul>
+</section>
+<section class="reveal block-card">
+<h2>三、启功讲书法 · 学书问答</h2>
+<p>启功先生论用笔、结字、循序、选帖与学书心态。</p>
+<ul><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247500413&amp;idx=1&amp;sn=4ebe3af06459d70d6404f5de812c7d79&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">《启功给你讲书法》:哪些练习方法能帮助掌握书法技巧？</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247502238&amp;idx=1&amp;sn=f1a772542c0bbb1c012e58e7b070f31a&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">启功老师的一些书法解答</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247502246&amp;idx=1&amp;sn=2d6970ddeebb4b632270d7e1307aa884&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">启功老师讲书法:求人指教</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247502215&amp;idx=1&amp;sn=11ef6a184bfb296842a5bbde0900e32a&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">启功老师:迷信由于误解</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247502234&amp;idx=1&amp;sn=1a10345d0216b8398327b625bfe8799d&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">启功老师讲书法:“用笔”说</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247502219&amp;idx=1&amp;sn=54865862fae7c0c3bd59617af9dc2467&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">启功老师:字形构造应该尊重习惯</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247502230&amp;idx=1&amp;sn=a9989c48c39067762e336d1df994f21e&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">启功老师:学书“循序”说</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247501157&amp;idx=1&amp;sn=fdce5cb6fb34c078dd851d31e53823ef&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">启功老师:真书结字的黄金律</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247500830&amp;idx=1&amp;sn=1d912dee1455908165b6bc121efef175&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">启功先生的学书方法</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247485881&amp;idx=1&amp;sn=edbce18c798f88307dd012d0ef57d9f0&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">启功老师的《论书绝句百首》</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247486896&amp;idx=1&amp;sn=babb16acb80b46a00a2cdec2568368b6&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">启功老师的小字题跋</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247484689&amp;idx=1&amp;sn=1242ed411ed74a942abcfc6667695a53&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">啟功老師的《論書絕句百首》</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247502250&amp;idx=1&amp;sn=3f3e0d53b8f51c3ea2f9f9535d8655d4&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">启功老师讲书法:怎么选参考书？</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247500413&amp;idx=1&amp;sn=4ebe3af06459d70d6404f5de812c7d79&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">《启功给你讲书法》:哪些练习方法能帮助掌握书法技巧？</a></li></ul>
+</section>
+<section class="reveal block-card">
+<h2>四、硬笔练字 · 日常训练</h2>
+<p>硬笔书写的常见问题与作业点评。</p>
+<ul><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247498832&amp;idx=1&amp;sn=bcd212b8249ad599384303f998f017f8&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">硬笔练字的一些常见问题和作业点评</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247492494&amp;idx=1&amp;sn=634537c5dbd4ac27718793e6afdc044d&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">线上硬笔书法教学（网课点评）</a></li></ul>
+</section>
+<section class="reveal block-card">
+<h2>五、书学理论 · 经典译注</h2>
+<p>《书谱》《续书谱》《画禅室随笔》等经典书论。</p>
+<ul><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247501559&amp;idx=1&amp;sn=1c5ef7238cd2514187cd005c04348166&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">陈忠康老师的一部分笔法解读</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247501859&amp;idx=1&amp;sn=3ebeb8abe87eee80f61f5094ffd6eae9&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">《从零开始学书法》</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247501557&amp;idx=1&amp;sn=eb5ef1133c614c0c513acf45b994e7a4&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">陈忠康老师:学书法的平衡点</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247487526&amp;idx=1&amp;sn=541444bd830f2d4d6e3bea97b540f1ad&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">董其昌 《画禅室随笔》（卷一）</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247502055&amp;idx=1&amp;sn=e83d08367aa7cb95dd0c08c9d190a16c&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">陈忠康老师:“二王”——书法的集大成者</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247502054&amp;idx=1&amp;sn=46f2e291c4fe7191e7f71f216c71379a&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">陈忠康老师的一些书法理论学习</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247502135&amp;idx=1&amp;sn=d31d19537e2f30f80370aef3a97a74dd&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">郑晓华老师对孙过庭《书谱》的译注</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247502131&amp;idx=1&amp;sn=f167d2e4a1145c67e60e0ef8ad7b6c4a&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">孙过庭的书法《书谱》图片集</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247502207&amp;idx=1&amp;sn=b52b89d07ce58d8847dce7f7fb8b9051&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">姜夔的《续书谱》郑晓华老师译注</a></li></ul>
+</section>
+<section class="reveal block-card">
+<h2>六、历代书家 · 作品合集</h2>
+<p>王羲之、颜真卿、苏轼、米芾等书家作品一站式浏览。</p>
+<ul><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247498847&amp;idx=1&amp;sn=a66ab4b5fa3ee87a7df7b70aaf7ac44e&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">赵孟頫的书法合集</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247498851&amp;idx=1&amp;sn=9603d73d3fbf5bb22029673e82c643c1&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">董其昌的书法合集</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247498968&amp;idx=1&amp;sn=cfb96f4f0ad8515838cb7f2864f12aff&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">王羲之和王献之的书法合集</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247498860&amp;idx=1&amp;sn=f2fee11d876926029ca3f1b9a6ebd71f&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">褚遂良的书法合集</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247498977&amp;idx=1&amp;sn=87d5882853795e8f7d9c35f41bdbfbbe&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">颜真卿的书法合集</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247498973&amp;idx=1&amp;sn=c4cb9a9656d57825d911fccf0c989cec&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">王宠的一部分书法合集</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247498955&amp;idx=1&amp;sn=a16d05d8af95c2e3259cc37acf873be3&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">苏轼的一部分书法合集</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247498939&amp;idx=1&amp;sn=b11de348d1a36cb16cc3e1d36a209faf&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">虞世南的部分书法合集</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247498864&amp;idx=1&amp;sn=35dc1a49b48fe3571b9e73c310ab2896&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">文征明的书法合集</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247498950&amp;idx=1&amp;sn=700490ff326b0b16448715eb9df08e88&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">蔡襄的一部分书法合集</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247498951&amp;idx=1&amp;sn=1ae7c7c2f3ee89c62d568f417f47904d&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">唐寅的部分书法合集</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247498946&amp;idx=1&amp;sn=c41399847b16bc7368b006a017c262dd&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">黄庭坚的一部分书法合集</a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDAzODA3Mg==&amp;mid=2247498855&amp;idx=1&amp;sn=2ac8a2860ac1c3b4a63aca9a6d9ca980&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">米芾的书法合集</a></li></ul>
+</section>
+<section class="reveal block-card">
+<h2>关于整理</h2>
+<p>本页由「学书法练字入门」公众号文章整理而成，所有教程标题均为原文超链接，点击可跳转至微信原文阅读。资源版权归原作者所有，仅供书法学习交流使用。</p>
+</section>
+<section class="reveal block-card">
+<h2>原文配图</h2>
+<figure><img width="640" height="1102" src="https://workbuddy-space-static.codebuddy.work/image/NWLEMwDSfRbB6EcYkB3Uwz.jpg" alt="行书字帖 · 一" loading="lazy"><figcaption>行书字帖 · 一</figcaption></figure>
+<figure><img width="640" height="1102" src="https://workbuddy-space-static.codebuddy.work/image/JotM9HeZafP8xUxC8jCg6c.jpg" alt="行书字帖 · 二" loading="lazy"><figcaption>行书字帖 · 二</figcaption></figure>
+</section>
+<footer>由 WorkBuddy 资料库生成</footer>
+</main>
+<footer class="site-foot">
+  <div class="seal">印</div>
+  <div>书法的用笔笔法细节学习小集合 · 资源整理自「学书法练字入门」公众号</div>
+  <div>所有教程版权归原作者所有，仅供书法学习交流使用</div>
+</footer>
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
+})();
+</script>
+<script>
+(function () {
+  if (!document.querySelector('.mermaid') || window.__mermaidLoaded) return;
+  window.__mermaidLoaded = true;
+  function fallback() {
+    document.querySelectorAll('.mermaid').forEach(function (el) {
+      if (el.getAttribute('data-mermaid-done')) return;
+      var pre = document.createElement('pre'), code = document.createElement('code');
+      code.textContent = el.getAttribute('data-mermaid-src') || el.textContent;
+      pre.appendChild(code); el.replaceWith(pre);
+    });
+  }
+  window.__mermaidFallback = fallback;
+  var s = document.createElement('script');
+  s.type = 'module';
+  s.textContent =
+    'import("https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs").then(function(mod){'
+    +   'var mermaid = mod.default;'
+    +   'var cs = getComputedStyle(document.documentElement);'
+    +   'function v(n,d){return (cs.getPropertyValue(n).trim()||d);}'
+    +   'mermaid.initialize({startOnLoad:false,theme:"base",themeVariables:{'
+    +     'primaryColor:v("--panel","#fffdf8"),primaryBorderColor:v("--accent","#9d2933"),'
+    +     'primaryTextColor:v("--text","#26221d"),secondaryColor:v("--accent2","#9d2933"),'
+    +     'tertiaryColor:v("--bg","#f6f1e7"),lineColor:v("--accent2","#9d2933"),'
+    +     'textColor:v("--text","#26221d"),mainBkg:v("--panel","#fffdf8"),'
+    +     'nodeBorder:v("--accent","#9d2933"),clusterBkg:v("--bg","#f6f1e7"),'
+    +     'clusterBorder:v("--accent","#9d2933"),edgeLabelBackground:v("--panel","#fffdf8"),'
+    +     'fontFamily:"-apple-system, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif"}});'
+    +   'document.querySelectorAll(".mermaid").forEach(function(el){el.textContent=el.getAttribute("data-mermaid-src")||el.textContent;});'
+    +   'return mermaid.run({querySelector:".mermaid"});'
+    + '}).then(function(){'
+    +   'document.querySelectorAll(".mermaid").forEach(function(el){el.setAttribute("data-mermaid-done","1");});'
+    + '}).catch(function(){window.__mermaidFallback&&window.__mermaidFallback();});';
+  document.body.appendChild(s);
+  setTimeout(fallback, 8000);  // CDN 长时间无响应也退回代码块
+})();
+</script>
+</body>
+</html>
